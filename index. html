@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReLaptop | Smart Laptop Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">Re<span>Laptop</span></h2>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#buy">Buy Laptop</a></li>
+            <li><a href="#sell">Sell Laptop</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+
+        <a href="#sell" class="nav-btn">Get Started</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tagline">SMART TECHNOLOGY • SUSTAINABLE FUTURE</p>
+        <h1>Give Your Laptop<br> A <span>Second Life.</span></h1>
+        <p>
+            Buy verified laptops at affordable prices.
+            Sell your unused laptop and help reduce
+            electronic waste with ReLaptop.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#buy" class="primary-btn">Explore Laptops</a>
+            <a href="#sell" class="secondary-btn">Sell Your Laptop</a>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature">
+        <h3>AI Assessment</h3>
+        <p>Smart laptop condition evaluation.</p>
+    </div>
+
+    <div class="feature">
+        <h3>Fair Pricing</h3>
+        <p>Affordable and transparent prices.</p>
+    </div>
+
+    <div class="feature">
+        <h3>Eco Friendly</h3>
+        <p>Reduce electronic waste through reuse.</p>
+    </div>
+</section>
+
+<section class="section" id="buy">
+    <h2>Explore Available Laptops</h2>
+    <p class="section-desc">Find quality laptops at budget-friendly prices.</p>
+
+    <div class="search-box">
+        <input type="text" id="searchInput"
+            placeholder="Search laptop brand or model...">
+        <button onclick="searchLaptops()">Search</button>
+    </div>
+
+    <div class="laptop-grid" id="laptopList">
+
+        <div class="laptop-card" data-name="dell inspiron">
+            <div class="laptop-image">💻</div>
+            <h3>Dell Inspiron</h3>
+            <p>Core i5 | 8GB RAM | 512GB SSD</p>
+            <h3 class="price">₹25,000</h3>
+            <span class="verified">✓ Verified</span>
+        </div>
+
+        <div class="laptop-card" data-name="hp pavilion">
+            <div class="laptop-image">💻</div>
+            <h3>HP Pavilion</h3>
+            <p>Core i5 | 16GB RAM | 512GB SSD</p>
+            <h3 class="price">₹32,000</h3>
+            <span class="verified">✓ Verified</span>
+        </div>
+
+        <div class="laptop-card" data-name="lenovo thinkpad">
+            <div class="laptop-image">💻</div>
+            <h3>Lenovo ThinkPad</h3>
+            <p>Core i7 | 8GB RAM | 256GB SSD</p>
+            <h3 class="price">₹28,000</h3>
+            <span class="verified">✓ Verified</span>
+        </div>
+
+    </div>
+    <p id="noResults" class="hidden">No matching laptops found.</p>
+</section>
+
+<section class="sell-section" id="sell">
+    <div class="sell-container">
+        <h2>Sell Your Laptop</h2>
+        <p>Enter your laptop details to get an estimated resale price.</p>
+
+        <form id="sellForm">
+
+            <label>Full Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+
+            <label>Laptop Brand</label>
+            <select id="brand" required>
+                <option value="">Select Brand</option>
+                <option value="Dell">Dell</option>
+                <option value="HP">HP</option>
+                <option value="Lenovo">Lenovo</option>
+                <option value="Asus">Asus</option>
+                <option value="Acer">Acer</option>
+                <option value="Apple">Apple</option>
+            </select>
+
+            <label>Processor</label>
+            <select id="processor" required>
+                <option value="">Select Processor</option>
+                <option value="i3">Intel Core i3</option>
+                <option value="i5">Intel Core i5</option>
+                <option value="i7">Intel Core i7</option>
+                <option value="ryzen">AMD Ryzen</option>
+            </select>
+
+            <label>RAM</label>
+            <select id="ram" required>
+                <option value="">Select RAM</option>
+                <option value="4">4 GB</option>
+                <option value="8">8 GB</option>
+                <option value="16">16 GB</option>
+                <option value="32">32 GB</option>
+            </select>
+
+            <label>Storage</label>
+            <select id="storage" required>
+                <option value="">Select Storage</option>
+                <option value="256">256 GB SSD</option>
+                <option value="512">512 GB SSD</option>
+                <option value="1024">1 TB SSD</option>
+            </select>
+
+            <label>Laptop Age</label>
+            <select id="age" required>
+                <option value="">Select Age</option>
+                <option value="1">Less than 1 year</option>
+                <option value="2">1–2 years</option>
+                <option value="3">2–3 years</option>
+                <option value="4">More than 3 years</option>
+            </select>
+
+            <label>Physical Condition</label>
+            <select id="condition" required>
+                <option value="">Select Condition</option>
+                <option value="excellent">Excellent</option>
+                <option value="good">Good</option>
+                <option value="average">Average</option>
+                <option value="poor">Poor</option>
+            </select>
+
+            <button type="submit" class="primary-btn full-btn">
+                Assess Laptop & Estimate Price
+            </button>
+        </form>
+
+        <div id="result" class="result hidden"></div>
+    </div>
+</section>
+
+<section class="about-section" id="about">
+    <h2>About ReLaptop</h2>
+    <p>
+        ReLaptop is an AI-powered sustainable laptop marketplace
+        that connects laptop sellers, donors, students and buyers.
+        Our mission is to make technology affordable, reduce
+        electronic waste and promote digital inclusion.
+    </p>
+    <h3>Our Sustainable Development Goals</h3>
+    <p>SDG 17 – Partnerships for the Goals</p>
+    <p>SDG 4 – Quality Education</p>
+    <p>SDG 12 – Responsible Consumption and Production</p>
+</section>
+
+<footer>
+    <h2>ReLaptop</h2>
+    <p>Reuse Technology. Reduce Waste. Empower Education.</p>
+    <p>© 2026 ReLaptop | Team COHERVIA</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
