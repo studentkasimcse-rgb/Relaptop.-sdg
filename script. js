@@ -1,0 +1,129 @@
+
+// LAPTOP SEARCH FUNCTION
+
+function searchLaptops() {
+    const searchValue = document
+        .getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    const laptops = document.querySelectorAll(".laptop-card");
+    let found = 0;
+
+    laptops.forEach(laptop => {
+        const name = laptop.dataset.name;
+
+        if (name.includes(searchValue)) {
+            laptop.style.display = "block";
+            found++;
+        } else {
+            laptop.style.display = "none";
+        }
+    });
+
+    document.getElementById("noResults")
+        .classList.toggle("hidden", found > 0);
+}
+
+
+// LAPTOP PRICE ESTIMATION
+
+document.getElementById("sellForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const brand = document.getElementById("brand").value;
+        const processor = document.getElementById("processor").value;
+        const ram = Number(document.getElementById("ram").value);
+        const storage = Number(document.getElementById("storage").value);
+        const age = Number(document.getElementById("age").value);
+        const condition = document.getElementById("condition").value;
+
+        // Illustrative base price
+        let price = 10000;
+
+        // Processor value
+        if (processor === "i3") {
+            price += 4000;
+        } else if (processor === "i5") {
+            price += 9000;
+        } else if (processor === "i7") {
+            price += 15000;
+        } else if (processor === "ryzen") {
+            price += 8000;
+        }
+
+        // RAM value
+        price += ram * 300;
+
+        // Storage value
+        price += storage * 5;
+
+        // Brand adjustment
+        if (brand === "Apple") {
+            price += 10000;
+        } else if (brand === "Dell" || brand === "HP") {
+            price += 2000;
+        }
+
+        // Laptop age adjustment
+        if (age === 1) {
+            price *= 0.90;
+        } else if (age === 2) {
+            price *= 0.75;
+        } else if (age === 3) {
+            price *= 0.60;
+        } else {
+            price *= 0.40;
+        }
+
+        // Physical condition adjustment
+        if (condition === "excellent") {
+            price *= 1.10;
+        } else if (condition === "good") {
+            price *= 0.95;
+        } else if (condition === "average") {
+            price *= 0.75;
+        } else {
+            price *= 0.50;
+        }
+
+        price = Math.max(1000, Math.round(price / 100) * 100);
+
+        // Display result
+        const result = document.getElementById("result");
+
+        result.innerHTML = `
+            <h3> Laptop Assessment Result</h3>
+            <p>Thank you, ${escapeHTML(name)}!</p>
+            <p>Brand: ${escapeHTML(brand)}</p>
+            <p>Condition: ${escapeHTML(condition)}</p>
+            <h2>Estimated Value: ₹${price.toLocaleString("en-IN")}</h2>
+            <p>This is an illustrative estimated resale price,
+            not an AI-generated or verified market valuation.</p>
+            <p>Final price depends on actual laptop testing.</p>
+        `;
+
+        result.classList.remove("hidden");
+
+        result.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+);
+
+
+// SAFE TEXT DISPLAY
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
